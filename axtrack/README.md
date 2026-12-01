@@ -23,3 +23,7 @@ No new read-state tool is claimed as available by this document. Before release:
 ## Repository maintenance
 
 Authorized AXTRACK maintainers follow the current [unified repository maintenance contract](https://github.com/AXTRACK/Codex/blob/main/ChatGPT/ProjectReferences/_SYSTEM_GITHUB_WORKFLOW.md#unified-repository-maintenance) (internal access required). Use the actual default branch, master, subject to protection. Reconcile confirmed fork documentation and relevant issues; upstream synchronization, ACL changes, sending messages, cursor advancement, release and deployment retain their separate gates. The deployment owner remains agent-gateway. Preserve branch protection and required checks.
+
+### Inherited workflow triggers
+
+The upstream `deploy.yml` and `deploy-collector.yml` definitions declare path-filtered `push` triggers on `master` and manual dispatch. The upstream `publish.yml` definition triggers on release publication. The presence of these files is not evidence that they are configured for AXTRACK production. Before integrating a change that matches a deployment path, or publishing a release, confirm the applicable workflow and environment state with the deployment owner; merge approval alone is not deployment approval. Do not dispatch these upstream workflows or supply deployment credentials as routine maintenance. AXTRACK Synology rollout remains an explicit image-pin change in `AXTRACK/agent-gateway` with validation and rollback.
