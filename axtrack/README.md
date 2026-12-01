@@ -19,3 +19,7 @@ This repository is a fork of `leshchenko1979/fast-mcp-telegram`; upstream Git hi
 ## Migration gates
 
 No new read-state tool is claimed as available by this document. Before release: implement against current upstream registration/auth/ACL abstractions, validate deterministic tests through `AXTRACK/build-tests` at the exact candidate SHA, perform selected live Telegram account acceptance checks, then publish an immutable image and switch `AXTRACK/agent-gateway` by explicit image pin with rollback.
+
+## Repository maintenance
+
+Authorized AXTRACK maintainers follow the current [unified repository maintenance contract](https://github.com/AXTRACK/Codex/blob/main/ChatGPT/ProjectReferences/_SYSTEM_GITHUB_WORKFLOW.md#unified-repository-maintenance) (internal access required). Use the actual default branch, master, subject to protection. Reconcile confirmed fork documentation and relevant issues; upstream synchronization, ACL changes, sending messages, cursor advancement, release and deployment retain their separate gates. The deployment owner remains agent-gateway. Preserve branch protection and required checks.
