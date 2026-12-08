@@ -2,7 +2,7 @@
 
 import asyncio
 import time
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
@@ -253,13 +253,20 @@ async def test_cleanup_expired(manager, mock_telethon_client):
     mock_qr_login.url = "tg://login?token=abc"
     mock_telethon_client.qr_login.return_value = mock_qr_login
 
-    # Create a session and put it in the past
     session_id, _ = await manager.create_session(mock_telethon_client)
-    manager._sessions[session_id].created_at = time.time() - 120  # 2 min ago
+    state = manager._sessions[session_id]
+    now = 1_000.0
 
-    manager.cleanup_expired()
+    # A pending session is only purged after it exceeds twice the 60s timeout.
+    with patch("src.server_components.qr_login.time") as clock:
+        clock.time.return_value = now
+        state.created_at = now - 120
+        assert manager.cleanup_expired() == 0
+        assert session_id in manager._sessions
 
-    assert session_id not in manager._sessions
+        state.created_at -= 1
+        assert manager.cleanup_expired() == 1
+        assert session_id not in manager._sessions
 
 
 @pytest.mark.asyncio

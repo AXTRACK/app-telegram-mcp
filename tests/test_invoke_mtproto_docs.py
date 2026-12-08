@@ -71,7 +71,7 @@ def test_reference_doc_carries_the_topic_route():
     Guards against the two surfaces drifting: a caller who reads only the doc
     should reach the same call shape as one who reads only the schema.
     """
-    with open(DOCS_PATH) as fh:
+    with open(DOCS_PATH, encoding="utf-8") as fh:
         docs = fh.read()
 
     assert "top_msg_id" in docs
