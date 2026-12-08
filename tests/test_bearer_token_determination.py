@@ -312,19 +312,18 @@ class TestEnvironmentVariableBehavior:
                     f"Failed for DISABLE_AUTH={env_value}"
                 )
 
-    def test_disable_auth_default_value(self):
+    def test_disable_auth_default_value(self, tmp_path):
         """Test that DISABLE_AUTH defaults to True (disabled) in STDIO mode when not set."""
-        with patch.dict(os.environ, {}, clear=True):
-            # Ensure DISABLE_AUTH not set
-            os.environ.pop("DISABLE_AUTH", None)
+        import src.config.server_config as server_config
 
-            # Clear config cache so the next cfg() call re-reads the env
-            import src.config.server_config as server_config
-
+        # On Windows, Path.home() needs USERPROFILE even in a cleared environment.
+        test_home = {"HOME": str(tmp_path), "USERPROFILE": str(tmp_path)}
+        try:
+            with patch.dict(os.environ, test_home, clear=True):
+                server_config.reset_cfg_for_tests()
+                assert server_config.cfg().disable_auth is True
+        finally:
             server_config.reset_cfg_for_tests()
-
-            # In STDIO mode (default), auth should be disabled
-            assert server_config.cfg().disable_auth is True
 
 
 class TestTransportModeDetection:
